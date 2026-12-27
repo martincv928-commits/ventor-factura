@@ -252,7 +252,7 @@ async function enviar(){
   function add(cls,t){const d=document.createElement("div");d.className=cls;d.textContent=t;M().appendChild(d);M().scrollTop=M().scrollHeight;return d;}
   function chips(ps){(ps||[]).slice(0,4).forEach(p=>{const d=document.createElement("div");d.className="vcc";
     const s=document.createElement("span");s.textContent=p.nombre+" · "+$m(p.precio);const b=document.createElement("button");b.textContent="＋ Agregar";
-    b.onclick=()=>{try{mas(String(p.id));b.textContent="✓ Agregado";}catch(e){b.textContent="No disponible";}};
+    b.onclick=()=>{const x=D&&D.productos.find(y=>String(y.id)===String(p.id));const antes=x?(cart[x.id]||0):0;if(x)mas(x.id);b.textContent=x&&(cart[x.id]||0)>antes?"✓ Agregado":x&&antes>0?"Ya no hay más":"No disponible";};
     d.appendChild(s);d.appendChild(b);M().appendChild(d);});M().scrollTop=M().scrollHeight;}
   async function llamar(body){
     const r=await fetch(CH,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({e:E,...body})});
