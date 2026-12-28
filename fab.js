@@ -1,0 +1,20 @@
+// Un solo botón de contacto: junta WhatsApp, asistente (IA) y chat con una persona. Uso: vtFab({wa,color,nombre})
+window.vtFab=function(o){
+  o=o||{};if(document.getElementById("vfab")||window.self!==window.top&&(function(){try{return !!window.parent.document.getElementById("vfab")}catch(e){return false}})())return;
+  var waN=function(t){t=String(t||"").replace(/\D/g,"");return t.length===10?"52"+t:t},wa=waN(o.wa),c=/^#[0-9a-f]{6}$/i.test(o.color||"")?o.color:"#12181b";
+  var S='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  var I={chat:S+'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.9A8.4 8.4 0 1 1 21 11.500z"/></svg>',x:S+'<path d="M6 6l12 12M18 6L6 18"/></svg>',ia:S+'<path d="M12 3l1.9 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 16v4M17 18h4"/></svg>',per:S+'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-6 8-6s8 2 8 6"/></svg>',wa:S+'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>'};
+  var st=document.createElement("style");st.textContent="#vvb,#vib,#vcb{display:none!important}#vfab{position:fixed;right:16px;bottom:calc(16px + var(--fab,0px) + env(safe-area-inset-bottom));z-index:12;font:600 15px system-ui,sans-serif}#vfab .m{display:none;flex-direction:column;gap:8px;position:absolute;right:0;bottom:66px;background:#fff;color:#12181b;border-radius:18px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.22);width:244px}#vfab.ab .m{display:flex}#vfab .m small{color:#5b666b;font-weight:500;padding:4px 8px 2px}#vfab .m button{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:11px 10px;border-radius:12px;cursor:pointer;width:100%}#vfab .m button:hover{background:#f3f5f6}#vfab .m i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}#vfab .f{width:56px;height:56px;border-radius:50%;border:0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}body.hj #vfab{display:none}#vvp,#vip,#vcp{left:auto!important;right:12px!important;width:calc(100% - 24px)}#vvp header,#vip header,#vcp header{background:"+c+"!important}.viy,.vcy,.vvy{background:"+c+"!important}#vif button,#vcf button,#vvf button{background:"+c+"!important}#vif input,#vvf input,#vcf input{margin:0!important}#vvp header,#vip header,#vcp header{position:static}@media print{#vfab{display:none}}";
+  document.head.appendChild(st);
+  var d=document.createElement("div");d.id="vfab";d.innerHTML='<div class="m"></div><button class="f" style="background:'+c+'" aria-label="Contacto">'+I.chat+"</button>";document.body.appendChild(d);
+  var m=d.querySelector(".m"),f=d.querySelector(".f");
+  function cierra(){d.classList.remove("ab");f.innerHTML=I.chat}
+  function op(ic,bg,t,fn){var b=document.createElement("button");b.innerHTML='<i style="background:'+bg+'">'+ic+"</i><span></span>";b.querySelector("span").textContent=t;b.onclick=function(){cierra();fn()};m.appendChild(b)}
+  f.onclick=function(e){if(e)e.stopPropagation();if(d.classList.contains("ab"))return cierra();m.innerHTML="<small>¿Cómo te ayudamos?</small>";
+    var ia=document.getElementById("vib")||document.getElementById("vcb"),v=document.getElementById("vvb");
+    if(ia&&ia.style.display==="block")op(I.ia,c,"Asistente, responde al momento",function(){ia.onclick()});
+    if(wa)op(I.wa,"#1faa53","WhatsApp",function(){window.open("https://wa.me/"+wa+"?text="+encodeURIComponent("Hola"+(o.nombre?", escribo desde la página de "+o.nombre:"")),"_blank")});
+    if(v)op(I.per,"#12181b","Chat con una persona",function(){v.onclick()});
+    d.classList.add("ab");f.innerHTML=I.x};
+  document.addEventListener("click",function(e){if(!d.contains(e.target))cierra()});
+};
