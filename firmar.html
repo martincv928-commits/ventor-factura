@@ -5,7 +5,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--m);font-size:13px}pre{white-sp
 input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--b);border-radius:10px;font-size:16px;background:var(--c);color:var(--t);margin:6px 0}
 canvas{width:100%;height:170px;border:1px dashed var(--m);border-radius:10px;background:#fff;touch-action:none;display:block}
 .btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--a);color:#fff;font-weight:700;font-size:16px;margin-top:10px}.btn.s{background:transparent;color:var(--m);border:1px solid var(--b)}.btn:disabled{opacity:.5}
-.err{color:var(--r);font-size:13.5px}.ok{color:var(--a)}.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--b)}code{font-size:11.5px;word-break:break-all}label.k{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:8px}</style></head><body><div class="w" id="app">Cargando…</div>
+.err{color:var(--r);font-size:13.5px}.ok{color:var(--a)}.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--b)}code{font-size:11.5px;word-break:break-all}label.k{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:8px}</style></head><body><script src="marca.js"></script><div class="w" id="app">Cargando…</div>
 <script>
 const API="https://rhdsbymoxllfegderalu.supabase.co/functions/v1/ventor-contacto",KEY="sb_publishable_p0-ZWH8XPPyC_KSTOzG9vw_OENVq8o-";
 const C=String(new URLSearchParams(location.search).get("c")||"").toUpperCase();
@@ -17,7 +17,7 @@ const fmt=f=>f?new Date(f).toLocaleString("es-MX"):"";
 function doc(){return `<div class="card"><div class="sub">${esc(D.empresa)}</div><h1>${esc(D.titulo)}</h1>${D.total>0?`<div class="sub">Importe: <b>$${Number(D.total).toLocaleString("es-MX",{minimumFractionDigits:2})}</b></div>`:""}<pre>${esc(D.cuerpo)}</pre></div>`}
 function pintar(){
   const a=$("#app");if(!D){a.innerHTML=`<div class="card"><h1>Documento no disponible</h1><p class="err">${esc(msg)}</p></div>`;return}
-  if(D.estado==="firmada"){a.innerHTML=doc()+`<div class="card"><span class="tag ok">✔ Firmado</span><p>Firmado por <b>${esc(D.firmado_nombre)}</b> el ${fmt(D.firmado_en)}.</p><div class="sub">Huella digital del documento (SHA-256):</div><code>${esc(D.hash)}</code><button class="btn s" onclick="window.print()">Imprimir / guardar constancia</button></div>`;return}
+  if(D.estado==="firmada"){a.innerHTML=doc()+`<div class="card"><span class="tag ok">✔ Firmado</span><p>Firmado por <b>${esc(D.firmado_nombre)}</b> el ${fmt(D.firmado_en)}</p><div class="sub">Huella digital del documento (SHA-256):</div><code>${esc(D.hash)}</code><button class="btn s" onclick="window.print()">Imprimir / guardar constancia</button></div>`;return}
   if(D.estado!=="pendiente"){a.innerHTML=doc()+`<div class="card"><span class="tag">${esc(D.estado)}</span><p class="sub">Este documento ya no está disponible para firma. Pide uno nuevo a ${esc(D.empresa)}.</p></div>`;return}
   a.innerHTML=doc()+`<div class="card"><h1 style="font-size:17px">Tu firma</h1><div class="sub">Vence el ${fmt(D.expira_en)}</div>
   <input type="text" id="nom" placeholder="Tu nombre completo" value="${esc(D.firmante||"")}" autocomplete="name">

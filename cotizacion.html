@@ -1,47 +1,50 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tu cotización</title>
-<style>
-:root{--bg:#f6f6f7;--card:#fff;--tx:#18181b;--mu:#6b6b73;--bd:#dcdce0;--rd:#d7263d;--ok:#0f9d68}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0e10;--card:#18181b;--tx:#f4f4f5;--mu:#a1a1aa;--bd:#2e2e33;--rd:#ff5a5f;--ok:#34d399}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
-.w{max-width:480px;margin:0 auto}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
-h1{font-size:21px;margin:0 0 4px}p{color:var(--mu);font-size:14px;line-height:1.45;margin:0 0 14px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}td{padding:8px 0;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;white-space:nowrap}
-.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:8px 0 16px}
-label{display:block;font-size:12.5px;color:var(--mu);margin:0 0 4px}
-input,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px;margin-bottom:12px;font-family:inherit}
-button{width:100%;padding:13px;border:0;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px}
-.si{background:var(--ok);color:#fff}.no{background:transparent;color:var(--mu);border:1px solid var(--bd)}
-button:disabled{opacity:.55}.err{color:var(--rd);font-size:14px;margin:0 0 12px}.ok{color:var(--ok);font-weight:700;font-size:16px}
-.sm{font-size:12px;color:var(--mu);margin-top:14px}
-</style></head><body><div class="w"><div class="c" id="app">Cargando…</div>
-<p class="sm" style="text-align:center">Cotización enviada con Ventrolia</p></div>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tu cotización</title><style>
+:root{--rd:#0f7f7a;--on:#fff;--tx:#14181b;--mu:#5d686e;--bd:#e2e7e9;--soft:#f5f6f7;--bg:#fff;--ok:#12805c;--er:#c62839;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--soft);color:var(--tx);font-family:var(--f);font-size:16px;line-height:1.45;padding-bottom:40px}button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--rd) 45%,transparent);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}header{background:#fff;border-bottom:1px solid var(--bd)}.hd{display:flex;align-items:center;gap:13px;padding-top:16px;padding-bottom:14px}.mg{width:46px;height:46px;border-radius:13px;background:var(--rd);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px;flex:none;overflow:hidden}.mg img{width:100%;height:100%;object-fit:cover}
+h1{font-size:20px;margin:0;line-height:1.2}h3{font-size:19px;margin:26px 0 12px}.sub{font-size:14.5px;color:var(--mu);margin-top:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--bd);margin:0 -16px 18px;padding:0 12px;position:sticky;top:0;z-index:5}.tabs::-webkit-scrollbar{display:none}.tabs>div{flex:none;padding:15px 12px 13px;font-weight:600;font-size:15.5px;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent}.tabs>div.on{color:var(--tx);border-color:var(--rd)}@media(min-width:1080px){.tabs{margin:0 0 22px;background:none;position:static;padding:0}}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:12px}.gr{display:grid;gap:12px;align-items:start}.gr .card{margin:0}@media(min-width:760px){.gr{grid-template-columns:1fr 1fr}}
+.sal{background:var(--rd);color:var(--on);border:0;padding:24px}.sal .mu{color:inherit;opacity:.88}.sal .big{color:inherit!important}.sal .ven{background:#fff;color:var(--er)}.sal .btn{background:#fff;color:#14181b}.sal .btn.sec{background:rgba(255,255,255,.18);color:inherit;border:0}.sal .lim{height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;margin:14px 0 6px}.sal .lim i{display:block;height:100%;background:currentColor}
+.big{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.15}.mu{color:var(--mu);font-size:14.5px}.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.row>b:last-child{white-space:nowrap;font-size:17px}
+.ven{display:inline-block;color:var(--er);background:color-mix(in srgb,var(--er) 9%,#fff);font-weight:700;border-radius:9px;padding:3px 10px;font-size:14px;margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;background:var(--rd);color:var(--on);font-weight:700;font-size:16px;padding:14px 20px;cursor:pointer;text-decoration:none}.btn.sm{font-size:15px;padding:12px 16px}.btn.sec{background:#fff;color:var(--tx);border:1px solid #cbd3d7}.btn:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #cbd3d7;background:#fff;color:var(--tx);font-size:16px;margin-bottom:14px}label{display:block;font-size:14.5px;font-weight:600;margin:0 0 6px}
+.ok{color:var(--ok);font-weight:600}.err{color:var(--er);font-weight:600}.va{text-align:center;color:var(--mu);padding:44px 20px}.va svg{color:#b6c0c5;margin-bottom:12px}
+.tag{display:inline-block;padding:4px 11px;border-radius:10px;font-size:13.5px;font-weight:700;background:#fff3e0;color:#8f4f00;margin-top:8px}.tag.okc{background:color-mix(in srgb,var(--ok) 12%,#fff);color:var(--ok)}
+.sheet{position:fixed;inset:0;background:rgba(12,18,20,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sh{background:#fff;width:100%;max-width:540px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px}.sh .btn{width:100%}.sh .row{padding:10px 0;border-bottom:1px solid var(--bd);align-items:center;margin-bottom:2px}@media(min-width:700px){.sheet{align-items:center}.sh{border-radius:24px}}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:40px;height:40px;border-radius:50%;border:1px solid #cbd3d7;background:#fff;font-size:20px;color:var(--tx);cursor:pointer}.qty b{min-width:26px;text-align:center}
+.sub2{border:2px dashed #b9c4c9;border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;display:block;margin-bottom:14px;font-weight:600}.sub2 input{display:none}.sub2 small{display:block;color:var(--mu);font-weight:500;margin-top:4px;font-size:14px}.sub2 svg{color:var(--rd)}
+.pie{text-align:center;font-size:13.5px;color:var(--mu);padding:26px 0}
+@media print{.tabs,.btn,.pie{display:none!important}body{background:#fff}.sal{background:#fff;color:#000;border:1px solid #999}}
+
+.w.n{max-width:640px}.li{padding:11px 0;border-bottom:1px solid var(--bd)}.li small{display:block;color:var(--mu);font-size:13.5px}.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800;padding-top:14px}.btn.f{width:100%;margin-top:8px}
+</style></head><body><div id="app"><div class="w n" style="padding-top:30px">Cargando…</div></div>
 <script>
-const API="https://rhdsbymoxllfegderalu.supabase.co/functions/v1/ventor-cotizacion";
-const KEY="sb_publishable_p0-ZWH8XPPyC_KSTOzG9vw_OENVq8o-";
-const Q=new URLSearchParams(location.search);
-const B={e:Q.get("e")||"",c:Q.get("c")||"",t:Q.get("t")||""};
-const $=s=>document.querySelector(s);
+const KEY="sb_publishable_p0-ZWH8XPPyC_KSTOzG9vw_OENVq8o-",BASE="https://rhdsbymoxllfegderalu.supabase.co/functions/v1/";
+const money=n=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $$=n=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fe=d=>d?new Date(d).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}):"";
-async function api(x){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({...B,...x})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||("Error "+r.status));e.data=j;throw e}return j}
+const fd=f=>{if(!f)return "";const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(f)?f+"T12:00":f);return isNaN(d)?"":d.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})};
+function marca(c){if(!/^#[0-9a-f]{6}$/i.test(c||""))return;const n=parseInt(c.slice(1),16),L=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),l=.2126*L[0]+.7152*L[1]+.0722*L[2];document.documentElement.style.setProperty("--rd",c);document.documentElement.style.setProperty("--on",l>.45?"#14181b":"#fff")}
+const Q=new URLSearchParams(location.search),B={e:Q.get("e")||"",c:Q.get("c")||"",t:Q.get("t")||""},app=document.getElementById("app"),$=s=>document.querySelector(s);let INF=null;
+const post=(f,x)=>fetch(BASE+f,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(x)});
+async function api(x){const r=await post("ventor-cotizacion",{...B,...x});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Error "+r.status));return j}
+const pInf=()=>Promise.race([post("ventor-web",{accion:"info",e:String(B.e).toLowerCase()}).then(r=>r.json()).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
+const fol=f=>/^\d+$/.test(String(f))?"COT-"+String(f).padStart(4,"0"):String(f||"");
 function pinta(q){
-  const filas=q.lineas.map(l=>`<tr><td>${esc(l.nombre)} × ${esc(l.cantidad)}</td><td>${$$(l.precio*l.cantidad)}</td></tr>`).join("");
-  let pie="";
-  if(q.estado==="aprobada"||q.estado==="aceptada")pie=`<p class="ok">✓ Cotización aprobada${q.respuesta&&q.respuesta.nombre?" por "+esc(q.respuesta.nombre):""}. El negocio se pondrá en contacto contigo.</p>`;
-  else if(q.estado==="rechazada")pie=`<p>Esta cotización fue rechazada.</p>`;
-  else if(q.caducada)pie=`<p class="err">Esta cotización caducó el ${fe(q.vence)}. Pide una nueva al negocio.</p>`;
-  else pie=`<label>Tu nombre</label><input id="nm" autocomplete="name">
-    <label>Comentario (opcional)</label><textarea id="nt" rows="2"></textarea>
-    <div id="m"></div><button class="si" id="ap">Aprobar cotización</button><button class="no" id="rc">Rechazar</button>`;
-  $("#app").innerHTML=`<h1>${esc(q.empresa)}</h1><p>Cotización #${esc(q.folio)} para ${esc(q.cliente)}${q.vence?" · vigente hasta el "+fe(q.vence):""}</p>
-  <table>${filas}</table><div class="tot"><span>Total</span><span>${$$(q.total)}</span></div>${pie}`;
-  const resp=a=>async()=>{const nm=$("#nm").value.trim();if(!nm){$("#m").innerHTML='<p class="err">Escribe tu nombre</p>';return}
-    $("#ap").disabled=$("#rc").disabled=true;
-    try{pinta(await api({accion:a,nombre:nm,nota:$("#nt").value}))}catch(x){$("#m").innerHTML=`<p class="err">${esc(x.message)}</p>`;$("#ap").disabled=$("#rc").disabled=false}};
-  if($("#ap")){$("#ap").onclick=resp("aprobar");$("#rc").onclick=resp("rechazar")}
+ const nom=INF&&INF.nombre||q.empresa,r2=n=>Math.round(n*100)/100,sum=r2(q.lineas.reduce((a,l)=>a+r2((Number(l.precio)||0)*(Number(l.cantidad)||0)),0)),dif=r2((Number(q.total)||0)-sum);
+ document.title=fol(q.folio)+" · "+nom;
+ let pie="";const est=q.estado;
+ if(est==="aprobada"||est==="aceptada")pie='<div class="card ok">Cotización aprobada'+(q.respuesta&&q.respuesta.nombre?' por '+esc(q.respuesta.nombre):'')+'. El negocio se pondrá en contacto contigo.</div>';
+ else if(est==="convertida")pie='<div class="card ok">Esta cotización ya se convirtió en pedido.</div>';
+ else if(est==="rechazada")pie='<div class="card mu">Esta cotización fue rechazada'+(q.respuesta&&q.respuesta.nombre?' por '+esc(q.respuesta.nombre):'')+'.</div>';
+ else if(est!=="pendiente"&&est!=="enviada")pie='<div class="card mu">Esta cotización ya no está disponible para aprobar.</div>';
+ else if(q.caducada)pie='<div class="card err">Esta cotización venció el '+fd(q.vence)+'. Pide una nueva al negocio.</div>';
+ else pie='<div class="card"><label for="nm">Tu nombre</label><input id="nm" autocomplete="name"><label for="nt">Comentario (opcional)</label><textarea id="nt" rows="2"></textarea><div id="m" class="err"></div><button class="btn f" id="ap">Aprobar cotización</button><button class="btn sec f" id="rc">Rechazar</button></div>';
+ app.innerHTML='<header><div class="w n hd"><div class="mg">'+(INF&&INF.logo?'<img src="'+esc(INF.logo)+'" alt="">':esc(String(nom||"V").charAt(0).toUpperCase()))+'</div><div><h1>'+esc(nom)+'</h1><div class="sub">Cotización '+esc(fol(q.folio))+'</div></div></div></header><div class="w n" style="padding-top:18px"><div class="card"><div class="mu">'+(q.cliente?'Para <b style="color:var(--tx)">'+esc(q.cliente)+'</b> · ':'')+fd(q.fecha)+(q.vence&&!q.caducada?' · vigente hasta '+fd(q.vence):'')+'</div><div style="margin-top:8px">'+q.lineas.map(l=>'<div class="row li"><div>'+esc(l.nombre)+'<small>'+esc(l.cantidad)+' × '+money(l.precio)+'</small></div><b>'+money((Number(l.precio)||0)*(Number(l.cantidad)||0))+'</b></div>').join('')+(Math.abs(dif)>.05?'<div class="row li mu"><span>'+(dif<0?'Descuento':'Otros cargos')+'</span><span>'+money(dif)+'</span></div>':'')+'</div><div class="tot"><span>Total</span><span>'+money(q.total)+'</span></div></div>'+pie+'<div class="pie">Cotización enviada con Ventrolia</div></div>';
+ const resp=a=>async()=>{const nm=$("#nm").value.trim();if(!nm){$("#m").textContent="Escribe tu nombre";$("#nm").focus();return}$("#ap").disabled=$("#rc").disabled=true;try{pinta(await api({accion:a,nombre:nm,nota:$("#nt").value}))}catch(x){$("#m").textContent=x.message;$("#ap").disabled=$("#rc").disabled=false}};
+ if($("#ap")){$("#ap").onclick=resp("aprobar");$("#rc").onclick=resp("rechazar")}
 }
-(async()=>{try{pinta(await api({accion:"ver"}))}catch(x){$("#app").innerHTML=`<h1>Cotización</h1><p class="err">${esc(x.message)}</p>`}})();
+(async()=>{const pi=pInf();try{const q=await api({accion:"ver"});INF=await pi;if(INF&&!INF.ok)INF=null;marca(INF&&INF.color);pinta(q)}catch(x){app.innerHTML='<div class="w n" style="padding-top:30px"><h1>Cotización</h1><p class="err">'+esc(x.message)+'</p></div>'}})();
 </script></body></html>
