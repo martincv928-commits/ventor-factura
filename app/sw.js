@@ -1,4 +1,4 @@
-const C='ventrolia-web-v524337',F='ventrolia-fotos';
+const C='ventrolia-web-v524527',F='ventrolia-fotos';
 const A=['./','zxing.min.js','jsbarcode.min.js','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(a=>fetch(a,{cache:'no-cache'}).then(async r=>r.ok?c.put(a==='./'?'index.html':self.location.href.replace(/sw\.js.*$/,'')+a,r.redirected?new Response(await r.blob(),{headers:{'content-type':r.headers.get('content-type')||''}}):r):0).catch(()=>0)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==F).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
