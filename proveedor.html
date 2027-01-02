@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portal de proveedor</title><style>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portal de proveedor</title><style>
 :root{--rd:#0f7f7a;--on:#fff;--tx:#14181b;--mu:#5d686e;--bd:#e2e7e9;--soft:#f5f6f7;--bg:#fff;--ok:#12805c;--er:#c62839;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--soft);color:var(--tx);font-family:var(--f);font-size:16px;line-height:1.45;padding-bottom:40px}button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--rd) 45%,transparent);outline-offset:2px}
 .w{max-width:1080px;margin:0 auto;padding:0 16px}header{background:#fff;border-bottom:1px solid var(--bd)}.hd{display:flex;align-items:center;gap:13px;padding-top:16px;padding-bottom:14px}.mg{width:46px;height:46px;border-radius:13px;background:var(--rd);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px;flex:none;overflow:hidden}.mg img{width:100%;height:100%;object-fit:cover}
@@ -20,6 +20,7 @@ input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px
 @media print{.tabs,.btn,.pie{display:none!important}body{background:#fff}.sal{background:#fff;color:#000;border:1px solid #999}}
 </style></head><body><div id="app"><div class="w" style="padding-top:30px">Cargando…</div></div>
 <script>
+const LIM=(k,v)=>typeof v!=="string"?v:/^(id|pid|uuid|cantidad|puntos|disponible|existencia|precio|costo|total|saldo|limite)$/.test(k)?v.replace(/[^\w.:@-]/g,""):/^color$/.test(k)?v.replace(/[^\w#(),.% -]/g,""):/^(url|liga|link|href|web)$/.test(k)&&/^\s*(javascript|vbscript|data:text)/i.test(v)?"":/^(unidad|un|ab|abrev)$/.test(k)?v.replace(/[<>"'`&]/g,""):v;Response.prototype.json=function(){return this.text().then(t=>JSON.parse(t,LIM))};
 const KEY="sb_publishable_p0-ZWH8XPPyC_KSTOzG9vw_OENVq8o-";
 const API="https://rhdsbymoxllfegderalu.supabase.co/functions/v1/ventor-proveedor";
 const money=n=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
